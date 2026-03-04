@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  study:
+    build: .
+    container_name: quantum-bitcoin-study
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    env_file:
+      - .env
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    stdin_open: true
+    tty: true
+
+  # Optional: run tests in a one-off container
+  test:
+    build: .
+    container_name: quantum-bitcoin-test
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+    command: python -m pytest tests/ -v
+    profiles:
+      - test

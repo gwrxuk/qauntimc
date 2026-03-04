@@ -1,0 +1,98 @@
+{
+  "environment": {
+    "execution": "docker compose run --rm test python benchmark_experiments.py",
+    "seed": 20260304,
+    "trials": 500,
+    "parse_loops": 20000
+  },
+  "classical_recovery": {
+    "raw64": {
+      "successes": 500,
+      "total": 500,
+      "success_rate": 1.0,
+      "latency": {
+        "count": 500,
+        "mean_ms": 0.031837,
+        "stdev_ms": 0.160726,
+        "p50_ms": 0.01925,
+        "p95_ms": 0.028291,
+        "min_ms": 0.01725,
+        "max_ms": 3.214667
+      }
+    },
+    "der": {
+      "successes": 500,
+      "total": 500,
+      "success_rate": 1.0,
+      "latency": {
+        "count": 500,
+        "mean_ms": 0.029013,
+        "stdev_ms": 0.092176,
+        "p50_ms": 0.019666,
+        "p95_ms": 0.026792,
+        "min_ms": 0.017667,
+        "max_ms": 1.7
+      }
+    },
+    "decrypt_interface_raw64": {
+      "successes": 500,
+      "total": 500,
+      "success_rate": 1.0,
+      "latency": {
+        "count": 500,
+        "mean_ms": 0.034276,
+        "stdev_ms": 0.252411,
+        "p50_ms": 0.018792,
+        "p95_ms": 0.027125,
+        "min_ms": 0.017083,
+        "max_ms": 5.609625
+      }
+    }
+  },
+  "negative_controls": {
+    "non_reuse_expected_failures": 500,
+    "non_reuse_trials": 500,
+    "non_reuse_failure_rate": 1.0,
+    "malformed_expected_failures": 500,
+    "malformed_trials": 500,
+    "malformed_failure_rate": 1.0
+  },
+  "signature_parsing_performance": {
+    "raw64": {
+      "count": 20000,
+      "mean_ms": 0.000281,
+      "stdev_ms": 0.000412,
+      "p50_ms": 0.000291,
+      "p95_ms": 0.000292,
+      "min_ms": 0.000167,
+      "max_ms": 0.0305
+    },
+    "der": {
+      "count": 20000,
+      "mean_ms": 0.000547,
+      "stdev_ms": 0.000457,
+      "p50_ms": 0.000541,
+      "p95_ms": 0.000584,
+      "min_ms": 0.000417,
+      "max_ms": 0.037958
+    }
+  },
+  "quantum_path": {
+    "resource_estimate": {
+      "curve_bits": 256,
+      "estimated_qubits": "~20 million (fault-tolerant, surface code)",
+      "note": "Current largest public machines are ~1000 qubits. Gap is huge.",
+      "reference": "Roetteler et al., NIST / Microsoft estimates"
+    },
+    "toy_simulation_used": true,
+    "toy_simulation": {
+      "modulus_N": 15,
+      "base_a": 2,
+      "period_r": 4,
+      "shor_factoring_note": " (Shor would use r=4 to factor N=15 via gcd)",
+      "toy_circuit_qubits": 4,
+      "toy_superposition_amplitude": 0.25,
+      "message": "For ECDLP, Shor uses period finding in a different function encoding the discrete log."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Core
+numpy>=1.24,<3
+jupyterlab>=4.0
+
+# Bitcoin / ECDSA (secp256k1)
+ecdsa>=0.18
+# Optional: full Bitcoin lib
+# bitcoinlib  # uncomment if needed
+
+# Quantum simulation (educational / small-scale)
+qiskit>=1.0
+qiskit-aer>=0.13
+
+# Post-quantum (NIST ML-DSA) - educational / study
+dilithium-py>=1.0
+
+# Testing
+pytest>=7.0

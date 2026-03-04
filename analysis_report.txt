@@ -1,0 +1,58 @@
+Quantum Communications & Bitcoin Cryptography — Analysis Report
+Generated: 2026-03-04 15:30:02 UTC
+
+============================================================
+SHOR THREAT SUMMARY
+============================================================
+Bitcoin uses ECDSA over the curve secp256k1. The security relies on the
+    hardness of the Elliptic Curve Discrete Logarithm Problem (ECDLP):
+    given public key Q = d*G, finding private key d is infeasible classically.
+
+    Shor's algorithm (quantum) solves the discrete log in polynomial time.
+    So a sufficiently large quantum computer could:
+      1. From a single public key (address): compute d, steal funds.
+      2. From a signed transaction: in some cases recover nonce/partial key.
+
+    Current quantum computers are too small/noisy to run Shor on secp256k1
+    (would need millions of qubits). This is a future threat, not current.
+
+Resource estimate: {
+  "curve_bits": 256,
+  "estimated_qubits": "~20 million (fault-tolerant, surface code)",
+  "note": "Current largest public machines are ~1000 qubits. Gap is huge.",
+  "reference": "Roetteler et al., NIST / Microsoft estimates"
+}
+
+============================================================
+BITCOIN ECDSA DEMO
+============================================================
+[Error: 'CurveFp' object has no attribute 'generator']
+
+============================================================
+POST-QUANTUM SCHEME OVERVIEW
+============================================================
+[Error: cannot import name 'hybrid_key_pair' from 'src.post_quantum.signature_protection' (/Users/junghualiu/case/a2a/qauntimc/src/post_quantum/signature_protection.py)]
+
+============================================================
+QUANTUM SUPERPOSITION DEMO (Qiskit)
+============================================================
+2-qubit Hadamard superposition:
+State vector (approx): [0.5+0.j 0.5+0.j 0.5+0.j 0.5+0.j]
+All 4 basis states |00>,|01>,|10>,|11> have equal amplitude 1/2.
+
+============================================================
+SIGNATURE THREAT OVERVIEW (Bitcoin)
+============================================================
+Bitcoin ECDSA signatures use a per-signature random nonce k. If:
+      - k is reused for two different messages → private key can be recovered (classical).
+      - k is leaked or weak → private key can be recovered (classical).
+    With a powerful quantum computer, Shor's algorithm could recover the private key
+    from the public key alone (no signature needed), so address reuse is especially
+    dangerous in a post-quantum world.
+
+    Best practice: never reuse addresses; assume public keys become known when spent.
+
+============================================================
+LATTICE BASICS (post-quantum)
+============================================================
+[Error: cannot import name 'hybrid_key_pair' from 'src.post_quantum.signature_protection' (/Users/junghualiu/case/a2a/qauntimc/src/post_quantum/signature_protection.py)]
